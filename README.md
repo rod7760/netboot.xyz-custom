@@ -21,4 +21,4 @@ When booting the TrueNAS installer using separate kernel and initrd files, make 
 curl -fL --output /cdrom/TrueNAS.update http://192.168.52.41/images/TrueNAS.update
 ```
 
-Replace the example URL with the reachable address and path where you host the file. The host does not need to be public; it only needs to be accessible from the installer. Then exit the shell and continue the installation.
+Replace the example URL with the reachable address and path where you host the file. Then exit the shell and continue the installation.
