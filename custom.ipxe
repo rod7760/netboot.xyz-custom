@@ -1,12 +1,20 @@
 #!ipxe
 ###
-### netboot.xyz-custom menu
+### netboot.xyz-custom TrueNAS menu
 ###
 
 :start
-echo Hello world!
-sleep 10
-goto custom_exit
+clear custom_choice
+menu TrueNAS installers
+item truenas-27.0.0 ${space} TrueNAS 27.0.0
+choose custom_choice || goto custom_exit
+goto ${custom_choice}
+
+:truenas-27.0.0
+imgfree
+kernel https://boot.netboot.xyz/memdisk raw iso
+initrd https://iso.sys.truenas.net/TrueNAS-27/27.0.0/TrueNAS-27.0.0.iso
+boot || goto custom_exit
 
 :custom_exit
 exit 0
