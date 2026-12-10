@@ -6,16 +6,13 @@
 :start
 clear custom_choice
 menu TrueNAS installers
-item truenas-27.0.0 ${space} TrueNAS 27.0.0 (UEFI)
+item truenas-27.0.0 ${space} TrueNAS 27.0.0 (UEFI ISO)
 choose custom_choice || goto custom_exit
 goto ${custom_choice}
 
 :truenas-27.0.0
-set truenas_url https://github.com/rod7760/netboot.xyz-custom/releases/download/truenas-27.0.0-boot-files
 imgfree
-kernel ${truenas_url}/vmlinuz gfxpayload=text quiet nomodeset boot=live fetch=${truenas_url}/filesystem.squashfs toram=filesystem.squashfs console=tty0
-initrd ${truenas_url}/initrd.img
-boot || goto custom_exit
+sanboot --no-describe https://iso.sys.truenas.net/TrueNAS-27/27.0.0/TrueNAS-27.0.0.iso || goto custom_exit
 
 :custom_exit
 exit 0
