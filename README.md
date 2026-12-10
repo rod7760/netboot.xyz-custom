@@ -15,10 +15,11 @@ If you are new to iPXE scripting, take a look at `custom.ipxe.example` and build
 
 ## TrueNAS installer note
 
-When booting the TrueNAS installer using the separate kernel and initrd files, download the `TrueNAS.update` release asset from a shell in the installer before continuing:
+When booting the TrueNAS installer using the separate kernel and initrd files, download and extract the compressed `TrueNAS.update.tar.gz` release asset from a shell in the installer before continuing. The archive should contain `TrueNAS.update` at its top level:
 
 ```sh
-curl -fL --output /cdrom/TrueNAS.update https://github.com/rod7760/netboot.xyz-custom/releases/download/truenas-27.0.0-boot-files/TrueNAS.update
+curl -fL --output /tmp/TrueNAS.update.tar.gz https://github.com/rod7760/netboot.xyz-custom/releases/download/truenas-27.0.0-boot-files/TrueNAS.update.tar.gz
+tar -xzf /tmp/TrueNAS.update.tar.gz -C /cdrom
 ```
 
-This saves the file directly to `/cdrom/TrueNAS.update`. Then exit the shell and continue the installation.
+This extracts the file to `/cdrom/TrueNAS.update`. Then exit the shell and continue the installation.
