@@ -15,10 +15,10 @@ If you are new to iPXE scripting, take a look at `custom.ipxe.example` and build
 
 ## TrueNAS installer note
 
-When booting the TrueNAS installer using separate kernel and initrd files, make the `TrueNAS.update` file available at a public URL that the installer can access. From a shell in the installer, download it directly to `/cdrom/TrueNAS.update` using that URL:
+When booting the TrueNAS installer using separate kernel and initrd files, make the `TrueNAS.update` file available from a host that the installer can reach over the network. From a shell in the installer, download it directly to `/cdrom/TrueNAS.update` using that host's URL:
 
 ```sh
-curl -fL --output /cdrom/TrueNAS.update https://your-public-host.example/path/TrueNAS.update
+curl -fL --output /cdrom/TrueNAS.update http://192.168.52.41/images/TrueNAS.update
 ```
 
-Replace the example URL with the public URL where you host the file. Then exit the shell and continue the installation.
+Replace the example URL with the reachable address and path where you host the file. The host does not need to be public; it only needs to be accessible from the installer. Then exit the shell and continue the installation.
