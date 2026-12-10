@@ -11,7 +11,7 @@ choose custom_choice || goto custom_exit
 goto ${custom_choice}
 
 :truenas-27.0.0
-set truenas_url https://raw.githubusercontent.com/rod7760/netboot.xyz-custom/master
+set truenas_url https://github.com/rod7760/netboot.xyz-custom/releases/download/truenas-27.0.0-boot-files
 imgfree
 kernel ${truenas_url}/vmlinuz gfxpayload=text quiet nomodeset boot=live fetch=${truenas_url}/filesystem.squashfs toram=filesystem.squashfs console=tty0
 initrd ${truenas_url}/initrd.img
